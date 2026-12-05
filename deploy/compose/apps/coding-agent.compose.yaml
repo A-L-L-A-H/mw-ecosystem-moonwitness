@@ -1,0 +1,65 @@
+﻿
+services:
+  coding-agent:
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    user: "nonroot"
+    image: ${CODING_AGENT_IMAGE:-mw/coding-agent:latest}
+    build:
+      context: ../../apps/coding-agent
+      dockerfile: Dockerfile
+      target: production
+    ports:
+      - "8083:8080"
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/coding_agent?schema=public
+      - REDIS_URL=redis://redis:6379/2
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
+      - WORKSPACE_ROOT=/workspaces
+      - MAX_CONCURRENT_JOBS=4
+      - LOG_LEVEL=info
+    volumes:
+      - mw-coding-agent-workspaces:/workspaces
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - internal
+      - agent-private
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    labels:
+      - "mw.service=coding-agent"
+      - "mw.wave=W2"
+      - "mw.tier=infra"
+
+networks:
+  internal:
+    external: true
+  agent-private:
+    external: true
+    internal: true

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-blueprint:W0/T008",
+  "code": "T008",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "cargo test -p mw-common",
+      "exit_code": 0,
+      "duration_ms": 514,
+      "stdout_sha256": "883c2321329ae9455bd095d3c406577ae9bc7b08cd446f653d7ce4c9f87929ab",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\nrunning 2 tests\ntest tests::test_entity_id_generation ... ok\ntest tests::test_entity_id_display ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T008 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-05T00:50:39.508Z",
+  "envelope_sha256": "ea6bdd517cd7343828199ed3f664d8b088cf2b7f29e367093ec2b4b7eeead5b1"
+}

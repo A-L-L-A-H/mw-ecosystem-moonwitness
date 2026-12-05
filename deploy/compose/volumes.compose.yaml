@@ -1,0 +1,64 @@
+﻿
+volumes:
+  # Database volumes
+  mw-api-db:
+    name: mw-api-db
+    driver: local
+  mw-jobs-db:
+    name: mw-jobs-db
+    driver: local
+  mw-com-db:
+    name: mw-com-db
+    driver: local
+  mw-billing-db:
+    name: mw-billing-db
+    driver: local
+  mw-store-db:
+    name: mw-store-db
+    driver: local
+
+  # Cache volumes
+  mw-redis:
+    name: mw-redis
+    driver: local
+  mw-postgres:
+    name: mw-postgres
+    driver: local
+
+  # Message queue volumes
+  mw-rabbitmq:
+    name: mw-rabbitmq
+    driver: local
+
+  # Object storage
+  mw-minio:
+    name: mw-minio
+    driver: local
+
+  # Logs and monitoring
+  mw-logs:
+    name: mw-logs
+    driver: local
+  mw-prometheus:
+    name: mw-prometheus
+    driver: local
+  mw-grafana:
+    name: mw-grafana
+    driver: local
+  mw-loki:
+    name: mw-loki
+    driver: local
+  mw-tempo:
+    name: mw-tempo
+    driver: local
+
+  # Application specific
+  mw-cloud-agent-workspaces:
+    name: mw-cloud-agent-workspaces
+    driver: local
+  mw-coding-agent-workspaces:
+    name: mw-coding-agent-workspaces
+    driver: local
+  mw-isp-server-radius:
+    name: mw-isp-server-radius
+    driver: local

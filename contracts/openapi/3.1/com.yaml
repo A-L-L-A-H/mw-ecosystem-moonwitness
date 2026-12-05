@@ -1,0 +1,55 @@
+openapi: 3.1.0
+info:
+  title: MW Com
+  version: 0.0.0
+  description: Message composition and delivery endpoints for apps/com.
+servers:
+  - url: http://localhost:3002
+paths:
+  /v1/messages:
+    post:
+      operationId: sendMessage
+      summary: Queue a message on a configured channel (tenant-scoped).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendMessageRequest"
+      responses:
+        "200":
+          description: Message queued.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendMessageResponse"
+        "400":
+          description: ERR_VALIDATION.
+components:
+  schemas:
+    SendMessageRequest:
+      type: object
+      required: [tenantId, channel, recipient, body]
+      properties:
+        tenantId:
+          type: string
+        channel:
+          type: string
+          enum: [email, sms, push, whatsapp, telegram]
+        recipient:
+          type: string
+        body:
+          type: string
+    SendMessageResponse:
+      type: object
+      required: [ok, data]
+      properties:
+        ok:
+          type: boolean
+          const: true
+        data:
+          type: object
+          required: [id]
+          properties:
+            id:
+              type: string

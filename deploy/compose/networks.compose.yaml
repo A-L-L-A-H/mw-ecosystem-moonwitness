@@ -1,0 +1,32 @@
+﻿
+# Zone topology per ADR-0005 (Docker Compose baseline centralized root).
+# Five zones: edge-bridge (public ingress), internal (service-to-service),
+# agent-private (socket proxy egress), radius-private (RADIUS UDP only),
+# backup (backup/restore transport).
+networks:
+  edge-bridge:
+    name: mw-edge-bridge
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+      com.docker.network.bridge.enable_ip_masquerade: "true"
+      com.docker.network.bridge.host_binding_ipv4: "0.0.0.0"
+  internal:
+    name: mw-internal
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "true"
+      com.docker.network.bridge.enable_ip_masquerade: "true"
+      com.docker.network.bridge.host_binding_ipv4: "0.0.0.0"
+  agent-private:
+    name: mw-agent-private
+    driver: bridge
+    internal: true
+  radius-private:
+    name: mw-radius-private
+    driver: bridge
+    internal: true
+  backup:
+    name: mw-backup
+    driver: bridge
+    internal: true

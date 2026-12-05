@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-blueprint:W1/T103",
+  "code": "T103",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "pwsh -c \"if (-not (Test-Path 'apps/api/src/routes/internal/tenant.ts')) { exit 1 }; if (-not (Select-String -Path 'apps/api/src/routes/internal/tenant.ts' -Pattern 'internal/v1/tenant' -Quiet)) { exit 1 }; node node_modules/typescript/bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --skipLibCheck apps/api/src/routes/internal/tenant.ts\"",
+      "exit_code": 0,
+      "duration_ms": 1036,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T103 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-05T01:23:40.092Z",
+  "envelope_sha256": "cca53ebf99af6c9336e44b549b1455d75875f28c673e3ff31eae1dde9d214df5"
+}

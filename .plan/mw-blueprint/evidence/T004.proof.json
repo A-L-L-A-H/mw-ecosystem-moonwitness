@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-blueprint:W0/T004",
+  "code": "T004",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "pwsh -c \"if (-not (Test-Path 'contracts/openapi/3.1/README.md')) { exit 1 } if (-not (Test-Path 'contracts/asyncapi/3/README.md')) { exit 1 } if (-not (Test-Path 'contracts/json-schema/README.md')) { exit 1 }\"",
+      "exit_code": 0,
+      "duration_ms": 786,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T004 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-05T00:39:49.717Z",
+  "envelope_sha256": "1759af2ac71d6afd1506bf0aa384b4832c9e2b0e54754a153b033e03c4db6020"
+}

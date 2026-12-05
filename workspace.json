@@ -1,0 +1,17 @@
+{
+  "name": "mw-blueprint",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "crates/*",
+    "deploy/*",
+    "tests/*",
+    "contracts/*",
+    "adr/*",
+    "decisions/*",
+    "triggers/*"
+  ],
+  "packageManager": "pnpm@9.0.0"
+}

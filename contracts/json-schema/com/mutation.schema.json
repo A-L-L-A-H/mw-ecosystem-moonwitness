@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mw.blueprint/schemas/com/mutation.schema.json",
+  "title": "Com Mutation Payload",
+  "description": "Canonical mutation envelope for apps/com message send endpoints.",
+  "type": "object",
+  "required": ["tenantId", "channel", "recipient", "body", "idempotencyKey"],
+  "properties": {
+    "tenantId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant scope for the message."
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["email", "sms", "push", "whatsapp", "telegram"],
+      "description": "Delivery channel."
+    },
+    "recipient": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Recipient address, phone number, device token, or chat id."
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Message body text."
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique per tenant; duplicate sends return the original message id."
+    },
+    "template": {
+      "type": "string",
+      "description": "Optional named template applied by the adapter."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-blueprint:W1/T115",
+  "code": "T115",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "node tests/outbox-inbox.test.mjs",
+      "exit_code": 0,
+      "duration_ms": 312,
+      "stdout_sha256": "773c4218104eb69c67c24928066a96a0f4cca33b4a50677b8b94f2684e4e443e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "✔ outbox rejects events without tenant (0.8519ms)\n✔ outbox drain is tenant-scoped (0.1618ms)\n✔ outbox drain does not mutate stored events (0.094ms)\n✔ inbox accepts an event once per tenant (0.1149ms)\n✔ inbox dedup is tenant-scoped (0.1255ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 6.9753\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T115 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-05T01:23:54.252Z",
+  "envelope_sha256": "eb2c3999b5ccbf6a386cbd5dcb687862eaf47d1b14e9aec6f46aec691dcc539d"
+}

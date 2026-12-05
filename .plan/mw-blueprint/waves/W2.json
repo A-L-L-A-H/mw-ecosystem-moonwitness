@@ -1,0 +1,748 @@
+{
+    "schema_version": "1.0.0",
+    "plan_id": "mw-blueprint",
+    "wave_id": "W2",
+    "title": "Phase 1B Infrastructure Agents",
+    "tasks": [
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T121",
+            "code": "T121",
+            "kind": "task",
+            "title": "Scaffold apps/cloud-agent socket proxy client allowlisted only",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/cloud-agent/package.json",
+                    "apps/cloud-agent/src/proxy.ts"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=cloud-agent",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T121 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T121"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T122",
+            "code": "T122",
+            "kind": "task",
+            "title": "Add cloud-agent Docker ops start stop restart logs status via proxy",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/cloud-agent/src/docker/start.ts",
+                    "apps/cloud-agent/src/docker/stop.ts",
+                    "apps/cloud-agent/src/docker/restart.ts",
+                    "apps/cloud-agent/tests/docker.test.mjs"
+                ],
+                "owner_globs": [
+                    "apps/cloud-agent/src/docker/logs.ts",
+                    "apps/cloud-agent/src/docker/status.ts"
+                ],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": [
+                    "T121"
+                ]
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run test --filter=cloud-agent -- --grep docker",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T122 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T122"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T123",
+            "code": "T123",
+            "kind": "task",
+            "title": "Scaffold apps/isp-server RADIUS UDP 1812 1813 private interface",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/isp-server/Cargo.toml",
+                    "apps/isp-server/src/radius/server.rs",
+                    "apps/isp-server/src/radius/handler.rs",
+                    "apps/isp-server/src/main.rs",
+                    "apps/isp-server/src/lib.rs",
+                    "apps/isp-server/src/radius/mod.rs",
+                    "Cargo.toml",
+                    "Cargo.lock"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "cargo build --bin isp-server",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T123 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T123"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T124",
+            "code": "T124",
+            "kind": "task",
+            "title": "Add isp-server NAS allowlist per-NAS secret anti-replay",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/isp-server/src/radius/nas-allowlist.rs",
+                    "apps/isp-server/src/radius/anti-replay.rs"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": [
+                    "T123"
+                ]
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "cargo test -p isp-server radius",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T124 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T124"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T125",
+            "code": "T125",
+            "kind": "task",
+            "title": "Add isp-server internal accounting endpoint NAS verified",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/isp-server/src/routes/internal/accounting.rs",
+                    "apps/isp-server/src/routes/mod.rs",
+                    "apps/isp-server/src/routes/internal/mod.rs"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": [
+                    "T123"
+                ]
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "cargo test -p isp-server accounting",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T125 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T125"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T126",
+            "code": "T126",
+            "kind": "task",
+            "title": "Scaffold apps/coding-agent Git workspaces bounded jobs",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/coding-agent/package.json",
+                    "apps/coding-agent/src/git/workspace.ts",
+                    "apps/coding-agent/src/git/job.ts"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=coding-agent",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T126 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T126"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T127",
+            "code": "T127",
+            "kind": "task",
+            "title": "Add coding-agent internal git jobs endpoint bounded remotes",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/coding-agent/src/routes/internal/git.ts",
+                    "apps/coding-agent/tests/git-jobs.test.mjs"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": [
+                    "T126"
+                ]
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run test --filter=coding-agent -- --grep git-jobs",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T127 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T127"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T128",
+            "code": "T128",
+            "kind": "task",
+            "title": "Scaffold apps/ai-gateway LLM routing provider abstraction",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/ai-gateway/package.json",
+                    "apps/ai-gateway/src/router.ts",
+                    "apps/ai-gateway/src/providers/base.ts"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=ai-gateway",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T128 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T128"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T129",
+            "code": "T129",
+            "kind": "task",
+            "title": "Create Compose fragments for infra agents",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "deploy/compose/apps/cloud-agent.compose.yaml",
+                    "deploy/compose/apps/isp-server.compose.yaml",
+                    "deploy/compose/apps/coding-agent.compose.yaml"
+                ],
+                "owner_globs": [
+                    "deploy/compose/apps/ai-gateway.compose.yaml"
+                ],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "docker compose -f deploy/compose/base.compose.yaml -f deploy/compose/networks.compose.yaml -f deploy/compose/volumes.compose.yaml -f deploy/compose/apps/cloud-agent.compose.yaml -f deploy/compose/apps/isp-server.compose.yaml -f deploy/compose/apps/coding-agent.compose.yaml -f deploy/compose/apps/ai-gateway.compose.yaml config -q",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T129 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T129"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T130",
+            "code": "T130",
+            "kind": "task",
+            "title": "Create socket proxy compose plus authz policy",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "deploy/compose/socket-proxy/docker-compose.yml",
+                    "deploy/compose/socket-proxy/authz-policy.json"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "docker compose -f deploy/compose/socket-proxy/docker-compose.yml config -q",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T130 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T130"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T131",
+            "code": "T131",
+            "kind": "task",
+            "title": "Add RADIUS UDP firewall rules plus healthcheck",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "deploy/scripts/verify-radius.sh"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "node scripts/sh-run.mjs deploy/scripts/verify-radius.sh --static",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T131 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T131"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T132",
+            "code": "T132",
+            "kind": "task",
+            "title": "Create staging Compose plus env plus deploy script",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "deploy/compose/staging.compose.yaml",
+                    "deploy/.env.staging",
+                    "deploy/scripts/deploy.sh"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "docker compose -f deploy/compose/staging.compose.yaml config -q",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T132 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T132"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T133",
+            "code": "T133",
+            "kind": "task",
+            "title": "Create production Compose plus env manual approval",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "deploy/compose/production.compose.yaml",
+                    "deploy/.env.production"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "docker compose -f deploy/compose/production.compose.yaml config -q",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T133 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T133"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W2/T134",
+            "code": "T134",
+            "kind": "task",
+            "title": "Create backup restore scripts plus monthly drill",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "deploy/scripts/backup.sh",
+                    "deploy/scripts/restore.sh",
+                    "deploy/scripts/verify-runtime.sh"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W2.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "node scripts/sh-run.mjs deploy/scripts/backup.sh --env staging --verify",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T134 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T134"
+            }
+        }
+    ]
+}

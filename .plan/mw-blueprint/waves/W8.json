@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-blueprint",
+  "wave_id": "W8",
+  "title": "Phase 5 Measured Scale-Out Triggers",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W8/T501",
+      "code": "T501",
+      "kind": "task",
+      "title": "Define paid pilots scale-out trigger Rp 500M ARR",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "human",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "triggers/paid-pilots.md",
+          "triggers/arr-scaleout.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W8.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'triggers/paid-pilots.md')) { exit 1 } if (-not (Test-Path 'triggers/arr-scaleout.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T501 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T501"
+      }
+    }
+  ]
+}

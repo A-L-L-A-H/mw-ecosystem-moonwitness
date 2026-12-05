@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-blueprint:W1/T113",
+  "code": "T113",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "node tests/tenant-boundaries.test.mjs",
+      "exit_code": 0,
+      "duration_ms": 351,
+      "stdout_sha256": "b5e644f46988c7f0a8cc5bca688f073c54c298cf6b26840a743d769e6ef0440b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "✔ requireAuth rejects missing context (1.5758ms)\n✔ deriveTenantContext rejects mismatched tenant (0.2154ms)\n✔ deriveTenantContext accepts matching tenant (0.1678ms)\n✔ getTenantContext rejects cross-tenant projection (0.1661ms)\n✔ getTenantContext returns authorized projection (0.9882ms)\n✔ roles do not leak across tenants (0.214ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ t"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T113 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-05T01:23:52.275Z",
+  "envelope_sha256": "fc7914154e69e3a97c059fa3b12664cb32711c2481f5c45d8cdd239f6ee0c6cc"
+}

@@ -1,0 +1,13 @@
+[toolchain]
+channel = "stable"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+targets = ["x86_64-pc-windows-msvc"]
+
+[profile]
+rustfmt = { edition = "2021" }
+clippy = { edition = "2021" }
+
+[profile.ci]
+rustfmt = { edition = "2021" }
+clippy = { edition = "2021", args = ["-D", "warnings"] }

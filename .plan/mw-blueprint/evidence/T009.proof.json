@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-blueprint:W0/T009",
+  "code": "T009",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "cargo test -p mw-events",
+      "exit_code": 0,
+      "duration_ms": 453,
+      "stdout_sha256": "21b5bc11c9d18c9414f531fd6dbb276a5b8ba6044968e1a72d9637a075ea5508",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\nrunning 2 tests\ntest tests::test_event_serialization_and_correlation ... ok\ntest tests::test_event_bus_publish_subscribe ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T009 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-05T00:55:52.957Z",
+  "envelope_sha256": "483463e6cd0dd2187fd5fdf80c48d6eaff97c5c5dc30bb3a08e62f182dcb0707"
+}

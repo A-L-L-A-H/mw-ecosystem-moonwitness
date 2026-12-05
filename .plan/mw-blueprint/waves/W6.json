@@ -1,0 +1,270 @@
+{
+    "schema_version": "1.0.0",
+    "plan_id": "mw-blueprint",
+    "wave_id": "W6",
+    "title": "Phase 3 High-Risk Engines",
+    "tasks": [
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W6/T301",
+            "code": "T301",
+            "kind": "task",
+            "title": "Scaffold corpus research scripture authority engines advisory only",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R3",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/corpus/package.json",
+                    "apps/research/package.json",
+                    "apps/scripture-verifier/package.json"
+                ],
+                "owner_globs": [
+                    "apps/authority-network/package.json"
+                ],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W6.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=corpus --filter=research --filter=scripture-verifier --filter=authority-network",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T301 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T301"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W6/T302",
+            "code": "T302",
+            "kind": "task",
+            "title": "Scaffold safety compliance guardian human-review rails",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R3",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/safety/package.json",
+                    "apps/guardian/package.json"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": [
+                    "T202"
+                ]
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W6.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=safety --filter=compliance --filter=guardian",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T302 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T302"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W6/T303",
+            "code": "T303",
+            "kind": "task",
+            "title": "Scaffold security-engine global-law public-sector controlled audit legal",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R3",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/security-engine/package.json",
+                    "apps/global-law/package.json",
+                    "apps/public-sector/package.json"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W6.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=security-engine --filter=global-law --filter=public-sector",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T303 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T303"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W6/T304",
+            "code": "T304",
+            "kind": "task",
+            "title": "Scaffold charity cosmos bounded public value",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R3",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/cosmos/package.json"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": [
+                    "T202"
+                ]
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W6.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=charity --filter=cosmos",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T304 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T304"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W6/T305",
+            "code": "T305",
+            "kind": "task",
+            "title": "Scaffold myth-engine lab-engine synthesis R&D last",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R3",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/myth-engine/package.json",
+                    "apps/lab-engine/package.json"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W6.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=myth-engine --filter=lab-engine",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T305 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T305"
+            }
+        }
+    ]
+}

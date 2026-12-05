@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-blueprint:W0/T003",
+  "code": "T003",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit_code": 0,
+      "duration_ms": 2875,
+      "stdout_sha256": "bb0828a13b89a6ae94b71e4c7d8c66e4759f15e636c8dffd97c92d348a45b584",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n> mw-blueprint@0.0.0 lint\n> eslint . --ext .ts,.tsx,.js,.jsx\n\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T003 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-05T00:45:42.409Z",
+  "envelope_sha256": "824b8b2d4da4c5c926fee91047069e22e7e4e86a08d81049a3e7a4e4a6f10861"
+}

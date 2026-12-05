@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-blueprint:W0/T001",
+  "code": "T001",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "pnpm install --frozen-lockfile",
+      "exit_code": 0,
+      "duration_ms": 888,
+      "stdout_sha256": "31d4565e1630370bb8d4e6d8c25ee76447460e84d6e1b60e1f9df6b829852f21",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "Lockfile is up to date, resolution step is skipped\nAlready up to date\n\ndevDependencies:\n+ @types/node 20.19.43\n+ eslint 10.16.0\n+ typescript 5.9.3\n+ vitest 1.6.1\n\nDone in 527ms\n\n"
+    },
+    {
+      "cmd": "cargo check --workspace",
+      "exit_code": 0,
+      "duration_ms": 327,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T001 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-05T00:48:18.122Z",
+  "envelope_sha256": "e27e462ea5ee1830955a8d13f40d57c9e8595f02bdb78af45e54b5fcd958459c"
+}

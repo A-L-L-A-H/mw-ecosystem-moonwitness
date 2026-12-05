@@ -1,0 +1,10 @@
+{
+  "name": "cloud-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../../scripts/app-build.mjs",
+    "test": "node ../../scripts/app-test.mjs"
+  }
+}

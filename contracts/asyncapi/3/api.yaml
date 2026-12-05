@@ -1,0 +1,102 @@
+asyncapi: 3.0.0
+info:
+  title: MW API Events
+  version: 0.0.0
+  description: Event contracts emitted by apps/api (identity and tenant domain).
+servers:
+  production:
+    host: localhost
+    protocol: websocket
+channels:
+  identityEvents:
+    address: mw.identity
+    messages:
+      userCreated:
+        $ref: "#/components/messages/UserCreated"
+      membershipChanged:
+        $ref: "#/components/messages/MembershipChanged"
+components:
+  messages:
+    UserCreated:
+      name: userCreated
+      title: User Created
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/UserCreatedPayload"
+    MembershipChanged:
+      name: membershipChanged
+      title: Membership Changed
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/MembershipChangedPayload"
+  schemas:
+    UserCreatedPayload:
+      type: object
+      required: [specversion, id, source, type, tenant_id, correlation_id, data]
+      properties:
+        specversion:
+          type: string
+          const: "1.0"
+        id:
+          type: string
+        source:
+          type: string
+          const: mw.api
+        type:
+          type: string
+          const: mw.identity.user.created
+        datacontenttype:
+          type: string
+          const: application/json
+        subject:
+          type: string
+        time:
+          type: string
+          format: date-time
+        tenant_id:
+          type: string
+        correlation_id:
+          type: string
+        data:
+          type: object
+          required: [userId]
+          properties:
+            userId:
+              type: string
+    MembershipChangedPayload:
+      type: object
+      required: [specversion, id, source, type, tenant_id, correlation_id, data]
+      properties:
+        specversion:
+          type: string
+          const: "1.0"
+        id:
+          type: string
+        source:
+          type: string
+          const: mw.api
+        type:
+          type: string
+          const: mw.identity.membership.changed
+        datacontenttype:
+          type: string
+          const: application/json
+        subject:
+          type: string
+        time:
+          type: string
+          format: date-time
+        tenant_id:
+          type: string
+        correlation_id:
+          type: string
+        data:
+          type: object
+          required: [membershipId, orgId, userId]
+          properties:
+            membershipId:
+              type: string
+            orgId:
+              type: string
+            userId:
+              type: string

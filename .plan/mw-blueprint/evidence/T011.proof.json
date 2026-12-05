@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-blueprint:W0/T011",
+  "code": "T011",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "pwsh -c \"if (-not (Test-Path 'adr/0001-monorepo-structure.md')) { exit 1 }\"",
+      "exit_code": 0,
+      "duration_ms": 599,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T011 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-05T00:55:07.253Z",
+  "envelope_sha256": "93159c4a6fb30f58fdf2b71fdc69b98fdfcc7802856280d441f20f596b095c0f"
+}

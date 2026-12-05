@@ -1,0 +1,1048 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-blueprint",
+  "wave_id": "W0",
+  "title": "Wave 0",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T001",
+      "code": "T001",
+      "kind": "task",
+      "title": "Initialize pnpm workspace and Cargo workspace",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "package.json",
+          "Cargo.toml"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pnpm install --frozen-lockfile",
+            "expected_exit_code": 0
+          },
+          {
+            "cmd": "cargo check --workspace",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T001 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T001",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T001.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T002",
+      "code": "T002",
+      "kind": "task",
+      "title": "Create root tsconfig and rust-toolchain",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "tsconfig.base.json",
+          "rust-toolchain.toml"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "npm run typecheck",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T002 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T002",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T002.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T003",
+      "code": "T003",
+      "kind": "task",
+      "title": "Add CI workflow with proposed scripts",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          ".github/workflows/ci.yml"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "npm run lint",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T003 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T003",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T003.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T004",
+      "code": "T004",
+      "kind": "task",
+      "title": "Create contracts directories",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "contracts/openapi/3.1/README.md",
+          "contracts/asyncapi/3/README.md",
+          "contracts/json-schema/README.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'contracts/openapi/3.1/README.md')) { exit 1 } if (-not (Test-Path 'contracts/asyncapi/3/README.md')) { exit 1 } if (-not (Test-Path 'contracts/json-schema/README.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T004 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T004",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T004.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T005",
+      "code": "T005",
+      "kind": "task",
+      "title": "Generate Zod/TS types from contracts",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/contracts-ts/src/index.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "npm run contracts:generate",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T005 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T005",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T005.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T006",
+      "code": "T006",
+      "kind": "task",
+      "title": "Generate Rust DTOs from contracts",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "crates/mw-contracts/src/lib.rs"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "cargo build -p mw-contracts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T006 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T006",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T006.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T007",
+      "code": "T007",
+      "kind": "task",
+      "title": "Create policy-gates shared types",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "packages/policy-gates/src/types.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "tsc --noEmit packages/policy-gates/src/types.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T007 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T007",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T007.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T008",
+      "code": "T008",
+      "kind": "task",
+      "title": "Create mw-common Rust crate",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "crates/mw-common/src/lib.rs"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "cargo test -p mw-common",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T008 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T008",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T008.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T009",
+      "code": "T009",
+      "kind": "task",
+      "title": "Create mw-events Rust crate",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "crates/mw-events/src/lib.rs"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "cargo test -p mw-events",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T009 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T009",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T009.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T010",
+      "code": "T010",
+      "kind": "task",
+      "title": "Create mw-policy evaluation traits",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "crates/mw-policy/src/lib.rs"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "cargo test -p mw-policy",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T010 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T010",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T010.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T011",
+      "code": "T011",
+      "kind": "task",
+      "title": "Write ADR-0001 monorepo structure and workspace conventions",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "adr/0001-monorepo-structure.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'adr/0001-monorepo-structure.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T011 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T011",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T011.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T012",
+      "code": "T012",
+      "kind": "task",
+      "title": "Write ADR-0002 canonical headers and envelopes",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "adr/0002-headers-envelopes.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'adr/0002-headers-envelopes.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T012 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T012",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T012.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T013",
+      "code": "T013",
+      "kind": "task",
+      "title": "Write ADR-0003 signed loopback HMAC contract",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "adr/0003-signed-loopback.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'adr/0003-signed-loopback.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T013 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T013",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T013.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T014",
+      "code": "T014",
+      "kind": "task",
+      "title": "Write ADR-0004 one SQLite per app no shared DB",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "adr/0004-one-sqlite-per-app.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'adr/0004-one-sqlite-per-app.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T014 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T014",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T014.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T015",
+      "code": "T015",
+      "kind": "task",
+      "title": "Write ADR-0005 Docker Compose baseline centralized root",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "adr/0005-docker-compose-baseline.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'adr/0005-docker-compose-baseline.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T015 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T015",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T015.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T016",
+      "code": "T016",
+      "kind": "task",
+      "title": "Write ADR-0006 socket proxy deny-all policy",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "adr/0006-socket-proxy-deny-all.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'adr/0006-socket-proxy-deny-all.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T016 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T016",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T016.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T017",
+      "code": "T017",
+      "kind": "task",
+      "title": "Write ADR-0007 RADIUS UDP private interface only",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "adr/0007-radius-private-udp.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'adr/0007-radius-private-udp.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T017 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T017",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T017.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T018",
+      "code": "T018",
+      "kind": "task",
+      "title": "Write ADR-0008 secrets management 0600 env files",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "adr/0008-secrets-management.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'adr/0008-secrets-management.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T018 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T018",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T018.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T019",
+      "code": "T019",
+      "kind": "task",
+      "title": "Write ADR-0009 high-risk engines NO-GO plus gate tokens",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "adr/0009-high-risk-no-go.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'adr/0009-high-risk-no-go.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T019 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T019",
+        "evidence_ref": ".plan/mw-blueprint/evidence/T019.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-blueprint:W0/T020",
+      "code": "T020",
+      "kind": "task",
+      "title": "Resolve open decisions D14 through D26",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "human",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "decisions/resolved/D14-retention.md",
+          "decisions/resolved/D15-safety-sla.md",
+          "decisions/resolved/D16-guardian-urls.md"
+        ],
+        "owner_globs": [
+          "decisions/resolved/D17-authority-pdp.md",
+          "decisions/resolved/D18-lab-authority.md",
+          "decisions/resolved/D19-cosmos-licenses.md",
+          "decisions/resolved/D20-myth-interfaith.md",
+          "decisions/resolved/D21-scripture-editions.md",
+          "decisions/resolved/D22-research-grades.md",
+          "decisions/resolved/D23-corpus-rights.md",
+          "decisions/resolved/D24-charity-jurisdiction.md",
+          "decisions/resolved/D25-security-consent.md",
+          "decisions/resolved/D26-publicsector-constitution.md"
+        ],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-blueprint/specs/W0.md"
+        ],
+        "adr_files": [
+          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "pwsh -c \"if (-not (Test-Path 'decisions/resolved/D14-retention.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D15-safety-sla.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D16-guardian-urls.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D17-authority-pdp.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D18-lab-authority.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D19-cosmos-licenses.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D20-myth-interfaith.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D21-scripture-editions.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D22-research-grades.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D23-corpus-rights.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D24-charity-jurisdiction.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D25-security-consent.md')) { exit 1 } if (-not (Test-Path 'decisions/resolved/D26-publicsector-constitution.md')) { exit 1 }\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "T020 verification command exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T020"
+      }
+    }
+  ]
+}

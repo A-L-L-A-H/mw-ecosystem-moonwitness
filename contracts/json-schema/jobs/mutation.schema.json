@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mw.blueprint/schemas/jobs/mutation.schema.json",
+  "title": "Jobs Mutation Payload",
+  "description": "Canonical mutation envelope for apps/jobs dispatch endpoints.",
+  "type": "object",
+  "required": ["tenantId", "type", "payload", "idempotencyKey"],
+  "properties": {
+    "tenantId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant scope for the job; enforced by signed loopback middleware."
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Job type identifier (e.g. billing.close, com.send)."
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Job-specific payload."
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique per tenant; duplicate dispatches return the original job id."
+    },
+    "notBefore": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional earliest execution time (RFC3339)."
+    }
+  },
+  "additionalProperties": false
+}

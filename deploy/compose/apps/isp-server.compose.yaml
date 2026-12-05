@@ -1,0 +1,65 @@
+﻿
+services:
+  isp-server:
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    user: "nonroot"
+    image: ${ISP_SERVER_IMAGE:-mw/isp-server:latest}
+    build:
+      context: ../../apps/isp-server
+      dockerfile: Dockerfile
+      target: production
+    ports:
+      - "1812:1812/udp"
+      - "1813:1813/udp"
+      - "8082:8080"
+    environment:
+      - RUST_LOG=info
+      - PORT=8080
+      - RADIUS_AUTH_PORT=1812
+      - RADIUS_ACCT_PORT=1813
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/isp_server?schema=public
+      - REDIS_URL=redis://redis:6379/1
+      - NAS_ALLOWLIST_PATH=/config/nas-allowlist.json
+      - ANTI_REPLAY_WINDOW=300
+    volumes:
+      - mw-isp-server-radius:/config:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - internal
+      - radius-private
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    labels:
+      - "mw.service=isp-server"
+      - "mw.wave=W2"
+      - "mw.tier=infra"
+
+networks:
+  internal:
+    external: true
+  radius-private:
+    external: true
+    internal: true

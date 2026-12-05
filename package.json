@@ -1,0 +1,21 @@
+{
+  "name": "mw-blueprint",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
+    "contracts:generate": "echo 'generate contracts'",
+    "contracts:check": "node scripts/contracts-check.mjs",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "build": "node scripts/workspace-task.mjs build",
+    "test": "node scripts/workspace-task.mjs test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "eslint": "^10.16.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  }
+}

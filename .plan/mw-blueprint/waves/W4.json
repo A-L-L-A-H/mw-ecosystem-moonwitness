@@ -1,0 +1,324 @@
+{
+    "schema_version": "1.0.0",
+    "plan_id": "mw-blueprint",
+    "wave_id": "W4",
+    "title": "Phase 1D Portal AI Cutover MVP Smoke",
+    "tasks": [
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W4/T151",
+            "code": "T151",
+            "kind": "task",
+            "title": "Scaffold apps/portal React Next.js plus design tokens from ui-core",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/portal/package.json",
+                    "apps/portal/app/page.tsx",
+                    "apps/portal/components/layout.tsx"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W4.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=portal",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T151 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T151"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W4/T152",
+            "code": "T152",
+            "kind": "task",
+            "title": "Scaffold apps/command-center internal ops console",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/command-center/package.json",
+                    "apps/command-center/app/dashboard/page.tsx"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W4.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=command-center",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T152 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T152"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W4/T153",
+            "code": "T153",
+            "kind": "task",
+            "title": "Scaffold apps/docs documentation site",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/docs/package.json",
+                    "apps/docs/content/getting-started.mdx"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W4.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=docs",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T153 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T153"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W4/T154",
+            "code": "T154",
+            "kind": "task",
+            "title": "AI gateway cutover replace Bifrost code-server",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/ai-gateway/src/cutover.ts",
+                    "apps/ai-gateway/tests/cutover.test.mjs"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": [
+                    "T129",
+                    "T128"
+                ]
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W4.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run test --filter=ai-gateway -- --grep cutover",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T154 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T154"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W4/T155",
+            "code": "T155",
+            "kind": "task",
+            "title": "Run MVP smoke suite api jobs com billing portal command-center docs",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "tests/mvp-smoke.test.mjs"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": [
+                    "T141",
+                    "T143",
+                    "T151",
+                    "T152",
+                    "T153"
+                ]
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W4.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run test -- tests/mvp-smoke.test.mjs",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T155 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T155"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W4/T156",
+            "code": "T156",
+            "kind": "task",
+            "title": "Brand G0 gate name decision trademark domain clearance",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "human",
+                "risk_tier": "R3",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "apps/brand/NAME_DECISION.md",
+                    "apps/brand/TRADEMARK_SEARCH.md",
+                    "apps/brand/DOMAIN_ACQUISITION.md"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W4.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "pwsh -c \"if (-not (Test-Path 'apps/brand/NAME_DECISION.md')) { exit 1 } if (-not (Test-Path 'apps/brand/TRADEMARK_SEARCH.md')) { exit 1 } if (-not (Test-Path 'apps/brand/DOMAIN_ACQUISITION.md')) { exit 1 }\"",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T156 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T156"
+            }
+        }
+    ]
+}

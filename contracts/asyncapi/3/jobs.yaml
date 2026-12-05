@@ -1,0 +1,103 @@
+asyncapi: 3.0.0
+info:
+  title: MW Jobs Events
+  version: 0.0.0
+  description: Event contracts emitted by apps/jobs (queue, outbox, dispatch).
+servers:
+  production:
+    host: localhost
+    protocol: websocket
+channels:
+  jobEvents:
+    address: mw.jobs
+    messages:
+      jobQueued:
+        $ref: "#/components/messages/JobQueued"
+      jobCompleted:
+        $ref: "#/components/messages/JobCompleted"
+components:
+  messages:
+    JobQueued:
+      name: jobQueued
+      title: Job Queued
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/JobQueuedPayload"
+    JobCompleted:
+      name: jobCompleted
+      title: Job Completed
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/JobCompletedPayload"
+  schemas:
+    JobQueuedPayload:
+      type: object
+      required: [specversion, id, source, type, tenant_id, correlation_id, data]
+      properties:
+        specversion:
+          type: string
+          const: "1.0"
+        id:
+          type: string
+        source:
+          type: string
+          const: mw.jobs
+        type:
+          type: string
+          const: mw.jobs.job.queued
+        datacontenttype:
+          type: string
+          const: application/json
+        subject:
+          type: string
+        time:
+          type: string
+          format: date-time
+        tenant_id:
+          type: string
+        correlation_id:
+          type: string
+        data:
+          type: object
+          required: [jobId, jobType]
+          properties:
+            jobId:
+              type: string
+            jobType:
+              type: string
+    JobCompletedPayload:
+      type: object
+      required: [specversion, id, source, type, tenant_id, correlation_id, data]
+      properties:
+        specversion:
+          type: string
+          const: "1.0"
+        id:
+          type: string
+        source:
+          type: string
+          const: mw.jobs
+        type:
+          type: string
+          const: mw.jobs.job.completed
+        datacontenttype:
+          type: string
+          const: application/json
+        subject:
+          type: string
+        time:
+          type: string
+          format: date-time
+        tenant_id:
+          type: string
+        correlation_id:
+          type: string
+        data:
+          type: object
+          required: [jobId, status]
+          properties:
+            jobId:
+              type: string
+            status:
+              type: string
+              enum: [succeeded, failed]

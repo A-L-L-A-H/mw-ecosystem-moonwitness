@@ -1,0 +1,116 @@
+{
+    "schema_version": "1.0.0",
+    "plan_id": "mw-blueprint",
+    "wave_id": "W7",
+    "title": "Phase 4 Observability Post-MVP",
+    "tasks": [
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W7/T401",
+            "code": "T401",
+            "kind": "task",
+            "title": "Deploy observability stack monitoring alerts incidents probes analytics radar",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "standard",
+                "risk_tier": "R2",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "deploy/observability/monitoring.yaml",
+                    "deploy/observability/alerts.yaml",
+                    "deploy/observability/incidents.yaml"
+                ],
+                "owner_globs": [
+                    "deploy/observability/probes.yaml",
+                    "deploy/observability/analytics.yaml",
+                    "deploy/observability/radar.yaml"
+                ],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": [
+                    "T203"
+                ]
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W7.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run build --filter=monitoring --filter=alerts --filter=incidents --filter=probes --filter=analytics --filter=radar",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T401 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T401"
+            }
+        },
+        {
+            "urn": "urn:mw:work:local/repo:mw-blueprint:W7/T402",
+            "code": "T402",
+            "kind": "task",
+            "title": "Add cross-tenant negative tests observability",
+            "lifecycle": {
+                "status": "todo",
+                "delivery_stage": "local",
+                "model_tier": "fast",
+                "risk_tier": "R1",
+                "attempts": 0
+            },
+            "governance": {
+                "owner_files": [
+                    "tests/observability-tenant-negative.test.mjs"
+                ],
+                "owner_globs": [],
+                "invariants": [],
+                "do_not": [
+                    "Never modify files outside owner_files/owner_globs"
+                ]
+            },
+            "graph": {
+                "depends_on": []
+            },
+            "knowledge": {
+                "spec_files": [
+                    ".plan/mw-blueprint/specs/W7.md"
+                ],
+                "adr_files": [
+                    ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                ],
+                "invariant_urns": [],
+                "doc_urns": []
+            },
+            "verification": {
+                "commands": [
+                    {
+                        "cmd": "npm run test -- tests/observability-tenant-negative.test.mjs",
+                        "expected_exit_code": 0
+                    }
+                ],
+                "acceptance_criteria": [
+                    "T402 verification command exits 0"
+                ]
+            },
+            "projections": {
+                "taskos_code": "T402"
+            }
+        }
+    ]
+}

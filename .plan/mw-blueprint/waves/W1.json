@@ -1,0 +1,935 @@
+{
+    "schema_version":  "1.0.0",
+    "plan_id":  "mw-blueprint",
+    "wave_id":  "W1",
+    "title":  "Phase 1A Core Tenant Contracts API",
+    "tasks":  [
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T101",
+                      "code":  "T101",
+                      "kind":  "task",
+                      "title":  "Scaffold apps/api auth package plus Drizzle plus tenant middleware",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "standard",
+                                        "risk_tier":  "R2",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "apps/api/package.json",
+                                                             "apps/api/src/lib/auth.ts",
+                                                             "apps/api/src/lib/db.ts"
+                                                         ],
+                                         "owner_globs":  [
+                                                             "apps/api/src/middleware/tenant.ts"
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "foreach ($file in @(\u0027apps/api/package.json\u0027,\u0027apps/api/src/lib/auth.ts\u0027,\u0027apps/api/src/lib/db.ts\u0027,\u0027apps/api/src/middleware/tenant.ts\u0027)) { if (-not (Test-Path $file)) { exit 1 } }; if (-not ((Get-Content -Raw \u0027apps/api/package.json\u0027 | ConvertFrom-Json).name)) { exit 1 }; node node_modules/typescript/bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --skipLibCheck apps/api/src/lib/auth.ts apps/api/src/lib/db.ts apps/api/src/middleware/tenant.ts",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T101 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T101"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T102",
+                      "code":  "T102",
+                      "kind":  "task",
+                      "title":  "Create apps/api migrations for users sessions orgs memberships roles entitlements",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "standard",
+                                        "risk_tier":  "R2",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "apps/api/db/migrations/0001_users.sql",
+                                                             "apps/api/db/migrations/0002_sessions.sql",
+                                                             "apps/api/db/migrations/0003_orgs.sql"
+                                                         ],
+                                         "owner_globs":  [
+                                                             "apps/api/db/migrations/0004_memberships.sql",
+                                                             "apps/api/db/migrations/0005_roles.sql",
+                                                             "apps/api/db/migrations/0006_entitlements.sql"
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "foreach ($file in @(\u0027apps/api/db/migrations/0001_users.sql\u0027,\u0027apps/api/db/migrations/0002_sessions.sql\u0027,\u0027apps/api/db/migrations/0003_orgs.sql\u0027,\u0027apps/api/db/migrations/0004_memberships.sql\u0027,\u0027apps/api/db/migrations/0005_roles.sql\u0027,\u0027apps/api/db/migrations/0006_entitlements.sql\u0027)) { if (-not (Test-Path $file)) { exit 1 }; if (-not (Select-String -Path $file -Pattern \u0027CREATE TABLE\u0027 -Quiet)) { exit 1 } }",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T102 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T102"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T103",
+                      "code":  "T103",
+                      "kind":  "task",
+                      "title":  "Add apps/api internal tenant context endpoint",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "standard",
+                                        "risk_tier":  "R2",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "apps/api/src/routes/internal/tenant.ts"
+                                                         ],
+                                         "owner_globs":  [
+
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "if (-not (Test-Path \u0027apps/api/src/routes/internal/tenant.ts\u0027)) { exit 1 }; if (-not (Select-String -Path \u0027apps/api/src/routes/internal/tenant.ts\u0027 -Pattern \u0027internal/v1/tenant\u0027 -Quiet)) { exit 1 }; node node_modules/typescript/bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --skipLibCheck apps/api/src/routes/internal/tenant.ts",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T103 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T103",
+                                          "evidence_ref":  ".plan/mw-blueprint/evidence/T103.proof.json"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T104",
+                      "code":  "T104",
+                      "kind":  "task",
+                      "title":  "Add apps/api signed loopback HMAC verification middleware",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "standard",
+                                        "risk_tier":  "R2",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "apps/api/src/middleware/loopback.ts"
+                                                         ],
+                                         "owner_globs":  [
+
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "if (-not (Test-Path \u0027apps/api/src/middleware/loopback.ts\u0027)) { exit 1 }; if (-not (Select-String -Path \u0027apps/api/src/middleware/loopback.ts\u0027 -Pattern \u0027X-MW-Signature\u0027 -Quiet)) { exit 1 }; node node_modules/typescript/bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --skipLibCheck apps/api/src/middleware/loopback.ts",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T104 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T104",
+                                          "evidence_ref":  ".plan/mw-blueprint/evidence/T104.proof.json"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T105",
+                      "code":  "T105",
+                      "kind":  "task",
+                      "title":  "Scaffold apps/jobs queue outbox inbox idempotency scheduling",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "standard",
+                                        "risk_tier":  "R2",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "apps/jobs/package.json",
+                                                             "apps/jobs/src/queue.ts",
+                                                             "apps/jobs/src/outbox.ts"
+                                                         ],
+                                         "owner_globs":  [
+                                                             "apps/jobs/src/inbox.ts"
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "foreach ($file in @(\u0027apps/jobs/package.json\u0027,\u0027apps/jobs/src/queue.ts\u0027,\u0027apps/jobs/src/outbox.ts\u0027,\u0027apps/jobs/src/inbox.ts\u0027)) { if (-not (Test-Path $file)) { exit 1 } }; if (-not ((Get-Content -Raw \u0027apps/jobs/package.json\u0027 | ConvertFrom-Json).name)) { exit 1 }; node node_modules/typescript/bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --skipLibCheck apps/jobs/src/queue.ts apps/jobs/src/outbox.ts apps/jobs/src/inbox.ts",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T105 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T105"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T106",
+                      "code":  "T106",
+                      "kind":  "task",
+                      "title":  "Create apps/jobs migrations plus tenant-scoped indexes",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "standard",
+                                        "risk_tier":  "R2",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "apps/jobs/db/migrations/0001_jobs.sql",
+                                                             "apps/jobs/db/migrations/0002_outbox.sql",
+                                                             "apps/jobs/db/migrations/0003_inbox.sql"
+                                                         ],
+                                         "owner_globs":  [
+
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "foreach ($file in @(\u0027apps/jobs/db/migrations/0001_jobs.sql\u0027,\u0027apps/jobs/db/migrations/0002_outbox.sql\u0027,\u0027apps/jobs/db/migrations/0003_inbox.sql\u0027)) { if (-not (Test-Path $file)) { exit 1 }; if (-not (Select-String -Path $file -Pattern \u0027CREATE TABLE\u0027 -Quiet)) { exit 1 } }",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T106 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T106"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T107",
+                      "code":  "T107",
+                      "kind":  "task",
+                      "title":  "Add apps/jobs internal dispatch endpoint",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "standard",
+                                        "risk_tier":  "R2",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "apps/jobs/src/routes/internal/dispatch.ts"
+                                                         ],
+                                         "owner_globs":  [
+
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "if (-not (Test-Path \u0027apps/jobs/src/routes/internal/dispatch.ts\u0027)) { exit 1 }; if (-not (Select-String -Path \u0027apps/jobs/src/routes/internal/dispatch.ts\u0027 -Pattern \u0027internal/v1/jobs/dispatch\u0027 -Quiet)) { exit 1 }; node node_modules/typescript/bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --skipLibCheck apps/jobs/src/routes/internal/dispatch.ts",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T107 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T107",
+                                          "evidence_ref":  ".plan/mw-blueprint/evidence/T107.proof.json"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T108",
+                      "code":  "T108",
+                      "kind":  "task",
+                      "title":  "Scaffold apps/com delivery adapters email SMS push WA Telegram",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "standard",
+                                        "risk_tier":  "R2",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "apps/com/package.json",
+                                                             "apps/com/src/email.ts",
+                                                             "apps/com/src/sms.ts"
+                                                         ],
+                                         "owner_globs":  [
+                                                             "apps/com/src/push.ts",
+                                                             "apps/com/src/whatsapp.ts",
+                                                             "apps/com/src/telegram.ts"
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "foreach ($file in @(\u0027apps/com/package.json\u0027,\u0027apps/com/src/email.ts\u0027,\u0027apps/com/src/sms.ts\u0027,\u0027apps/com/src/push.ts\u0027,\u0027apps/com/src/whatsapp.ts\u0027,\u0027apps/com/src/telegram.ts\u0027)) { if (-not (Test-Path $file)) { exit 1 } }; if (-not ((Get-Content -Raw \u0027apps/com/package.json\u0027 | ConvertFrom-Json).name)) { exit 1 }; node node_modules/typescript/bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --skipLibCheck apps/com/src/email.ts apps/com/src/sms.ts apps/com/src/push.ts apps/com/src/whatsapp.ts apps/com/src/telegram.ts",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T108 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T108"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T109",
+                      "code":  "T109",
+                      "kind":  "task",
+                      "title":  "Create apps/com migrations plus tenant scoping",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "standard",
+                                        "risk_tier":  "R2",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "apps/com/db/migrations/0001_messages.sql",
+                                                             "apps/com/db/migrations/0002_deliveries.sql"
+                                                         ],
+                                         "owner_globs":  [
+
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "foreach ($file in @(\u0027apps/com/db/migrations/0001_messages.sql\u0027,\u0027apps/com/db/migrations/0002_deliveries.sql\u0027)) { if (-not (Test-Path $file)) { exit 1 }; if (-not (Select-String -Path $file -Pattern \u0027CREATE TABLE\u0027 -Quiet)) { exit 1 } }",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T109 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T109"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T110",
+                      "code":  "T110",
+                      "kind":  "task",
+                      "title":  "Write OpenAPI 3.1 contracts for api jobs com",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "fast",
+                                        "risk_tier":  "R1",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "contracts/openapi/3.1/api.yaml",
+                                                             "contracts/openapi/3.1/jobs.yaml",
+                                                             "contracts/openapi/3.1/com.yaml"
+                                                         ],
+                                         "owner_globs":  [
+
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "foreach ($file in @(\u0027contracts/openapi/3.1/api.yaml\u0027,\u0027contracts/openapi/3.1/jobs.yaml\u0027,\u0027contracts/openapi/3.1/com.yaml\u0027)) { if (-not (Test-Path $file)) { exit 1 }; if (-not (Select-String -Path $file -Pattern \u0027openapi:\u0027 -Quiet)) { exit 1 } }",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T110 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T110"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T111",
+                      "code":  "T111",
+                      "kind":  "task",
+                      "title":  "Write AsyncAPI 3 event contracts for api jobs com",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "fast",
+                                        "risk_tier":  "R1",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "contracts/asyncapi/3/api.yaml",
+                                                             "contracts/asyncapi/3/jobs.yaml",
+                                                             "contracts/asyncapi/3/com.yaml"
+                                                         ],
+                                         "owner_globs":  [
+
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "foreach ($file in @(\u0027contracts/asyncapi/3/api.yaml\u0027,\u0027contracts/asyncapi/3/jobs.yaml\u0027,\u0027contracts/asyncapi/3/com.yaml\u0027)) { if (-not (Test-Path $file)) { exit 1 }; if (-not (Select-String -Path $file -Pattern \u0027asyncapi:\u0027 -Quiet)) { exit 1 } }",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T111 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T111"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T112",
+                      "code":  "T112",
+                      "kind":  "task",
+                      "title":  "Write JSON Schema payloads for api jobs com mutations",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "fast",
+                                        "risk_tier":  "R1",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "contracts/json-schema/api/mutation.schema.json",
+                                                             "contracts/json-schema/jobs/mutation.schema.json",
+                                                             "contracts/json-schema/com/mutation.schema.json"
+                                                         ],
+                                         "owner_globs":  [
+
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "foreach ($file in @(\u0027contracts/json-schema/api/mutation.schema.json\u0027,\u0027contracts/json-schema/jobs/mutation.schema.json\u0027,\u0027contracts/json-schema/com/mutation.schema.json\u0027)) { if (-not (Test-Path $file)) { exit 1 }; try { Get-Content -Raw $file | ConvertFrom-Json | Out-Null } catch { exit 1 } }",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T112 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T112"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T113",
+                      "code":  "T113",
+                      "kind":  "task",
+                      "title":  "Add tenant-negative conformance tests",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "fast",
+                                        "risk_tier":  "R1",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "tests/tenant-boundaries.test.mjs"
+                                                         ],
+                                         "owner_globs":  [
+
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "node tests/tenant-boundaries.test.mjs",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T113 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T113",
+                                          "evidence_ref":  ".plan/mw-blueprint/evidence/T113.proof.json"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T114",
+                      "code":  "T114",
+                      "kind":  "task",
+                      "title":  "Add idempotency conformance tests",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "fast",
+                                        "risk_tier":  "R1",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "tests/idempotency.test.mjs"
+                                                         ],
+                                         "owner_globs":  [
+
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "node tests/idempotency.test.mjs",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T114 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T114",
+                                          "evidence_ref":  ".plan/mw-blueprint/evidence/T114.proof.json"
+                                      }
+                  },
+                  {
+                      "urn":  "urn:mw:work:local/repo:mw-blueprint:W1/T115",
+                      "code":  "T115",
+                      "kind":  "task",
+                      "title":  "Add outbox-inbox conformance tests",
+                      "lifecycle":  {
+                                        "status":  "done",
+                                        "delivery_stage":  "verified_dev",
+                                        "model_tier":  "fast",
+                                        "risk_tier":  "R1",
+                                        "attempts":  0
+                                    },
+                      "governance":  {
+                                         "owner_files":  [
+                                                             "tests/outbox-inbox.test.mjs"
+                                                         ],
+                                         "owner_globs":  [
+
+                                                         ],
+                                         "invariants":  [
+
+                                                        ],
+                                         "do_not":  [
+                                                        "Never modify files outside owner_files/owner_globs"
+                                                    ]
+                                     },
+                      "graph":  {
+                                    "depends_on":  [
+
+                                                   ]
+                                },
+                      "knowledge":  {
+                                        "spec_files":  [
+                                                           ".plan/mw-blueprint/specs/W1.md"
+                                                       ],
+                                        "adr_files":  [
+                                                          ".plan/mw-blueprint/ADR-001-mw-blueprint.md"
+                                                      ],
+                                        "invariant_urns":  [
+
+                                                           ],
+                                        "doc_urns":  [
+
+                                                     ]
+                                    },
+                      "verification":  {
+                                           "commands":  [
+                                                            {
+                                                                "cmd":  "node tests/outbox-inbox.test.mjs",
+                                                                "expected_exit_code":  0
+                                                            }
+                                                        ],
+                                           "acceptance_criteria":  [
+                                                                       "T115 verification command exits 0"
+                                                                   ]
+                                       },
+                      "projections":  {
+                                          "taskos_code":  "T115",
+                                          "evidence_ref":  ".plan/mw-blueprint/evidence/T115.proof.json"
+                                      }
+                  }
+              ]
+}

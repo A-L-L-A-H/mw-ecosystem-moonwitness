@@ -1,0 +1,14 @@
+node_modules/
+target/
+*.tsbuildinfo
+.tsbuildinfo
+.plan/.brain/
+.plan/**/.leases.local.json
+apps/*/db/.migrations.json
+*.sqlite
+.env
+.env.*
+!deploy/.env.staging
+!deploy/.env.production
+mw-control-panel/node_modules/
+dist/

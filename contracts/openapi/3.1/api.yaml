@@ -1,0 +1,54 @@
+openapi: 3.1.0
+info:
+  title: MW API
+  version: 0.0.0
+  description: Identity, tenant context, and internal loopback endpoints for apps/api.
+servers:
+  - url: http://localhost:3000
+paths:
+  /internal/v1/tenant/{id}/context:
+    get:
+      operationId: getTenantContext
+      summary: Project authorized tenant context (signed loopback only).
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Tenant context projection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TenantContextResponse"
+        "401":
+          description: ERR_UNAUTHENTICATED — invalid or missing HMAC signature.
+        "403":
+          description: ERR_TENANT_ISOLATION or ERR_UNAUTHORIZED.
+components:
+  schemas:
+    TenantContextResponse:
+      type: object
+      required: [ok, data, request_id, trace_id]
+      properties:
+        ok:
+          type: boolean
+          const: true
+        data:
+          type: object
+          required: [tenantId, roles]
+          properties:
+            tenantId:
+              type: string
+            orgId:
+              type: string
+            roles:
+              type: array
+              items:
+                type: string
+        request_id:
+          type: string
+        trace_id:
+          type: string

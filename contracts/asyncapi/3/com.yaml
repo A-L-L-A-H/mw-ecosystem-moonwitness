@@ -1,0 +1,103 @@
+asyncapi: 3.0.0
+info:
+  title: MW Com Events
+  version: 0.0.0
+  description: Event contracts emitted by apps/com (message and delivery lifecycle).
+servers:
+  production:
+    host: localhost
+    protocol: websocket
+channels:
+  deliveryEvents:
+    address: mw.com
+    messages:
+      messageQueued:
+        $ref: "#/components/messages/MessageQueued"
+      deliveryUpdated:
+        $ref: "#/components/messages/DeliveryUpdated"
+components:
+  messages:
+    MessageQueued:
+      name: messageQueued
+      title: Message Queued
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/MessageQueuedPayload"
+    DeliveryUpdated:
+      name: deliveryUpdated
+      title: Delivery Updated
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/DeliveryUpdatedPayload"
+  schemas:
+    MessageQueuedPayload:
+      type: object
+      required: [specversion, id, source, type, tenant_id, correlation_id, data]
+      properties:
+        specversion:
+          type: string
+          const: "1.0"
+        id:
+          type: string
+        source:
+          type: string
+          const: mw.com
+        type:
+          type: string
+          const: mw.com.message.queued
+        datacontenttype:
+          type: string
+          const: application/json
+        subject:
+          type: string
+        time:
+          type: string
+          format: date-time
+        tenant_id:
+          type: string
+        correlation_id:
+          type: string
+        data:
+          type: object
+          required: [messageId, channel]
+          properties:
+            messageId:
+              type: string
+            channel:
+              type: string
+    DeliveryUpdatedPayload:
+      type: object
+      required: [specversion, id, source, type, tenant_id, correlation_id, data]
+      properties:
+        specversion:
+          type: string
+          const: "1.0"
+        id:
+          type: string
+        source:
+          type: string
+          const: mw.com
+        type:
+          type: string
+          const: mw.com.delivery.updated
+        datacontenttype:
+          type: string
+          const: application/json
+        subject:
+          type: string
+        time:
+          type: string
+          format: date-time
+        tenant_id:
+          type: string
+        correlation_id:
+          type: string
+        data:
+          type: object
+          required: [deliveryId, status]
+          properties:
+            deliveryId:
+              type: string
+            status:
+              type: string
+              enum: [queued, sent, delivered, failed]

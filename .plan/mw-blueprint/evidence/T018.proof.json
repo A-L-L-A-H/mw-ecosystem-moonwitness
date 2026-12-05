@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-blueprint:W0/T018",
+  "code": "T018",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "pwsh -c \"if (-not (Test-Path 'adr/0008-secrets-management.md')) { exit 1 }\"",
+      "exit_code": 0,
+      "duration_ms": 478,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T018 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-05T01:15:36.361Z",
+  "envelope_sha256": "b822df7a9c152d32ae59fde77597c1f88566bb8d410aa37727ef7f795bb54c98"
+}

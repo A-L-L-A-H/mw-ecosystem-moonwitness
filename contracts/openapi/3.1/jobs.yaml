@@ -1,0 +1,57 @@
+openapi: 3.1.0
+info:
+  title: MW Jobs
+  version: 0.0.0
+  description: Tenant-scoped job dispatch endpoints for apps/jobs.
+servers:
+  - url: http://localhost:3001
+paths:
+  /internal/v1/jobs/dispatch:
+    post:
+      operationId: dispatchJob
+      summary: Dispatch a tenant-scoped job (signed loopback, idempotent).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DispatchRequest"
+      responses:
+        "200":
+          description: Job accepted or deduplicated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DispatchResponse"
+        "400":
+          description: ERR_VALIDATION.
+        "401":
+          description: ERR_UNAUTHENTICATED — invalid or missing HMAC signature.
+components:
+  schemas:
+    DispatchRequest:
+      type: object
+      required: [tenantId, type, payload, idempotencyKey]
+      properties:
+        tenantId:
+          type: string
+        type:
+          type: string
+        payload:
+          type: object
+          additionalProperties: true
+        idempotencyKey:
+          type: string
+    DispatchResponse:
+      type: object
+      required: [ok, data]
+      properties:
+        ok:
+          type: boolean
+          const: true
+        data:
+          type: object
+          required: [id]
+          properties:
+            id:
+              type: string

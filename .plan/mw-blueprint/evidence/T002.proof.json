@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-blueprint:W0/T002",
+  "code": "T002",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "npm run typecheck",
+      "exit_code": 0,
+      "duration_ms": 2967,
+      "stdout_sha256": "3533296de9bf5ffbe1884a59a8685faa51006aa88d421614a71d3f31d69092cc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n> mw-blueprint@0.0.0 typecheck\n> tsc --noEmit\n\n\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T002 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-05T00:45:14.470Z",
+  "envelope_sha256": "b6ce760db2ad9d51fd2852f0bc8c4539b16f96415c2561e2dd7c0873e4c4d0d7"
+}

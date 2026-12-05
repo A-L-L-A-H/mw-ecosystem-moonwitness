@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-blueprint",
+  "title": "MW Blueprint Foundation",
+  "repo": {
+    "org": "local",
+    "name": "repo",
+    "target_branch": "main"
+  },
+  "adr_file": ".plan/mw-blueprint/ADR-001-mw-blueprint.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "fast",
+    "escalation_chain": [
+      "fast",
+      "standard",
+      "deep",
+      "human"
+    ],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "mw-blueprint",
+    "orm_project_code": "mw-blueprint"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0",
+      "wave_file": ".plan/mw-blueprint/waves/W0.json",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "Phase 1A Core Tenant Contracts API",
+      "wave_file": ".plan/mw-blueprint/waves/W1.json",
+      "spec_file": ".plan/mw-blueprint/specs/W1.md",
+      "depends_on": [
+        "W0"
+      ]
+    },
+    {
+      "id": "W2",
+      "title": "Phase 1B Infrastructure Agents",
+      "wave_file": ".plan/mw-blueprint/waves/W2.json",
+      "spec_file": ".plan/mw-blueprint/specs/W2.md",
+      "depends_on": [
+        "W1"
+      ]
+    },
+    {
+      "id": "W3",
+      "title": "Phase 1C Billing Commerce",
+      "wave_file": ".plan/mw-blueprint/waves/W3.json",
+      "spec_file": ".plan/mw-blueprint/specs/W3.md",
+      "depends_on": [
+        "W2"
+      ]
+    },
+    {
+      "id": "W4",
+      "title": "Phase 1D Portal AI Cutover MVP Smoke",
+      "wave_file": ".plan/mw-blueprint/waves/W4.json",
+      "spec_file": ".plan/mw-blueprint/specs/W4.md",
+      "depends_on": [
+        "W3"
+      ]
+    },
+    {
+      "id": "W5",
+      "title": "Phase 2 Creator Content Growth",
+      "wave_file": ".plan/mw-blueprint/waves/W5.json",
+      "spec_file": ".plan/mw-blueprint/specs/W5.md",
+      "depends_on": [
+        "W4"
+      ]
+    },
+    {
+      "id": "W6",
+      "title": "Phase 3 High-Risk Engines",
+      "wave_file": ".plan/mw-blueprint/waves/W6.json",
+      "spec_file": ".plan/mw-blueprint/specs/W6.md",
+      "depends_on": [
+        "W4"
+      ]
+    },
+    {
+      "id": "W7",
+      "title": "Phase 4 Observability Post-MVP",
+      "wave_file": ".plan/mw-blueprint/waves/W7.json",
+      "spec_file": ".plan/mw-blueprint/specs/W7.md",
+      "depends_on": [
+        "W4"
+      ]
+    },
+    {
+      "id": "W8",
+      "title": "Phase 5 Measured Scale-Out Triggers",
+      "wave_file": ".plan/mw-blueprint/waves/W8.json",
+      "spec_file": ".plan/mw-blueprint/specs/W8.md",
+      "depends_on": [
+        "W7"
+      ]
+    }
+  ],
+  "documents": []
+}

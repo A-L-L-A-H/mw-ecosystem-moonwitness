@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mw.blueprint/schemas/api/mutation.schema.json",
+  "title": "API Mutation Payload",
+  "description": "Canonical mutation envelope for apps/api write endpoints.",
+  "type": "object",
+  "required": ["tenantId", "actor", "idempotencyKey", "action", "data"],
+  "properties": {
+    "tenantId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Server-derived tenant scope (never trusted from external client input)."
+    },
+    "actor": {
+      "type": "string",
+      "pattern": "^(user|agent|system):.+$",
+      "description": "Acting principal in X-MW-Actor format."
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Client-generated Idempotency-Key for duplicate detection."
+    },
+    "action": {
+      "type": "string",
+      "enum": ["create", "update", "delete"],
+      "description": "Mutation action."
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Action-specific payload validated against domain schema."
+    }
+  },
+  "additionalProperties": false
+}
