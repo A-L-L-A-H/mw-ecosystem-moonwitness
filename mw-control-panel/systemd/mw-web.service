@@ -1,0 +1,25 @@
+[Unit]
+Description=MW Control Panel Web
+After=network-online.target mw-api.service
+Wants=network-online.target
+Requires=mw-api.service
+
+[Service]
+Type=simple
+User=mw-control
+Group=mw-control
+WorkingDirectory=/opt/apps/mw-control-panel/apps/web
+EnvironmentFile=/etc/mw-control-panel/runtime.env
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3000
+ExecStart=/usr/bin/node /opt/apps/mw-control-panel/apps/web/server.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

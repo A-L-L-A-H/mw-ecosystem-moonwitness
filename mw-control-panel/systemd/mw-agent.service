@@ -1,0 +1,23 @@
+[Unit]
+Description=MW Control Panel Rust Agent
+After=network.target
+
+[Service]
+Type=simple
+User=mw-control
+Group=mw-control
+WorkingDirectory=/opt/apps/mw-control-panel/apps/agent
+EnvironmentFile=/etc/mw-control-panel/runtime.env
+Environment=RUST_LOG=info
+Environment=MW_DATA_DIR=/var/lib/mw-control-panel
+ExecStart=/opt/apps/mw-control-panel/apps/agent/target/release/mw-agent
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/mw-control-panel
+
+[Install]
+WantedBy=multi-user.target
