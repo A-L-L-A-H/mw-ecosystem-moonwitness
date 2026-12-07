@@ -16,7 +16,7 @@ env:
 jobs:
   lint:
     name: Lint
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,7 +37,7 @@ jobs:
 
   typecheck:
     name: Typecheck
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -58,7 +58,7 @@ jobs:
 
   test:
     name: Test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -79,7 +79,7 @@ jobs:
 
   contracts-check:
     name: Contracts Check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -100,7 +100,7 @@ jobs:
 
   contracts-generate:
     name: Contracts Generate
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -121,7 +121,7 @@ jobs:
 
   cargo-check:
     name: Cargo Check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -136,7 +136,7 @@ jobs:
 
   cargo-test:
     name: Cargo Test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -151,7 +151,7 @@ jobs:
 
   db-migrate:
     name: DB Migrate
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
